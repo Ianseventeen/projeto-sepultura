@@ -1,8 +1,10 @@
+> **Fora de uso desde 19/12/2026:** o Kauã saiu do time e nenhum agente roda no Codex. Fica só como registro.
+
 # Agentes do Kauã no Codex: verificação antes do treino
 
 Vale para o `spec-tester` e o `optimizer` reserva, no PC do Kauã. O `optimizer` titular é do Michel, no Antigravity. Situação em 18/12:
 o uso do Codex ainda não foi confirmado, e os mandatos continuam com OpenCode no
-cabeçalho. A preparação do PC está em [TRABALHO-EM-GRUPO.md](TRABALHO-EM-GRUPO.md).
+cabeçalho. A preparação do PC está em [COMO-RODAR.md](COMO-RODAR.md).
 
 No Windows que hospeda os agentes, abra o CMD com o perfil correto do BAND.
 Execute na raiz do projeto.

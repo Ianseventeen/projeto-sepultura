@@ -1,0 +1,21 @@
+@ianmoraiscosta/lead Lead stage {N} of this job with your band. This message is the only human input; nobody will answer questions.
+
+Result repository: {REPO}, branch main. Each seat's working directory is its own clone; share work by push and pull.
+Stage folder: stage-{N}/, a complete service with its own source, Dockerfile and RUN.md.
+[2+]Start by copying stage-{P}/ unchanged. Do not change earlier stage folders.
+Acceptance tests: tests/stage-{N}/. Working notes: NOTES.md.
+
+Every clone has a job/ folder, ignored by git, with the same supplied material:
+- job/spec/stage-{N}.md: the specification of this stage
+- job/test/stage_{N}/: the supplied checks, a small part of what will be judged
+[exposure]- job/test/world_{N}.py: the supplied simulator of this stage
+- job/python.sh: runs Python with the packages they need
+
+Official check, one run at a time, on a folder that holds a clean copy of the commit:
+bash job/official-check.sh {T} <folder of the clean copy> {N}
+For the final verification of the stage add: --mode isolated
+[3-]The last suite it runs belongs to the next stage and is expected to fail.
+The stage is claimed when it prints "claimed stage: {N}".
+
+Seats in this room: ianmoraiscosta/lead, ianmoraiscosta/builder, ianmoraiscosta/spec-tester, ianmoraiscosta/optimizer. Put @ before the handle to call a seat.
+Run independent work in parallel. Finish with your final report.

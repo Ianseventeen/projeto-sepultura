@@ -1,6 +1,6 @@
 # Arquitetura da fábrica
 
-Proposta de 14/12/2026, atualizada em 18/12/2026.
+Proposta de 14/12/2026, atualizada em 19/12/2026.
 
 Fonte das regras: [participant guide](https://github.com/band-ai/starfield-buildathon-2026/blob/main/docs/participant-guide.md).
 O que não foi confirmado numa fonte está marcado como [A CONFIRMAR].
@@ -45,7 +45,7 @@ As duas coisas são escritas de forma genérica no mandato ("quando o job trouxe
 
 Builder e optimizer escrevem código e revisam o código um do outro. Isso deixa o trabalho dividido de verdade, que é o que o critério Teamwork lê do log.
 
-`lead` e `builder` são do Ian; `spec-tester` é do Kauã e `optimizer` é do Michel. Cada um roda no PC do dono, e o código passa de um para o outro pelo GitHub. Detalhes em [TRABALHO-EM-GRUPO.md](TRABALHO-EM-GRUPO.md).
+Desde 19/12, os 4 agentes são do Ian e rodam no PC dele, cada um no seu clone. Detalhes em [COMO-RODAR.md](COMO-RODAR.md) e [PLANO-SOLO.md](PLANO-SOLO.md).
 
 ## Resultados dos treinos
 
@@ -57,9 +57,9 @@ O que esse treino mudou nos mandatos:
 - **Menção curta não chega.** `@builder` sozinho não foi entregue; agora todos usam o handle completo.
 - **Relatórios se cruzaram.** O lead cobrou um relatório já enviado; agora ele confere a sala e os commits antes.
 - **Veredito alinhado** (PR do Kauã). O spec-tester respondia `ACCEPTED`, mas o lead espera `PASS`.
-- **Sincronização.** Com os agentes em PCs diferentes, os mandatos passaram a exigir `git pull` e `git push`. Isso ainda não foi testado.
+- **Sincronização.** Com os agentes em PCs diferentes, os mandatos passaram a exigir `git pull` e `git push`. Passou no cenário `builder-sincroniza`; falta ver na sala, com os 4.
 
-## Modelos: grátis, com o Claude Pro no builder (atualizado em 18/12)
+## Modelos: Claude Pro nos 4 agentes (atualizado em 19/12)
 
 Decisões: em 17/12, "não gastar dinheiro" (só modelos grátis); em 18/12, usar a assinatura Claude Pro do Ian no builder.
 
@@ -67,14 +67,14 @@ Decisões: em 17/12, "não gastar dinheiro" (só modelos grátis); em 18/12, usa
 |---|---|---|---|
 | lead | Claude Code | `claude-haiku-5-5` (effort medium) | sai do limite do plano Pro |
 | builder | Claude Code | `claude-sonnet-5-5` (effort medium) | sai do limite do plano Pro |
-| spec-tester | Codex | modelo a confirmar pelo Kauã | sai do plano ChatGPT do Kauã |
-| optimizer | Antigravity (`antigravity-acp`) | modelo a confirmar pelo Michel | cota da conta Google do Michel |
+| spec-tester | Claude Code | `claude-haiku-5-5` (effort medium) | sai do limite do plano Pro |
+| optimizer | Claude Code | `claude-haiku-5-5` (effort high) | sai do limite do plano Pro |
 
 - O Claude Code roda logado no Pro do Ian, o que a Anthropic permite (binário original e assinatura do próprio usuário). Os usage credits ficam desligados: ao bater o limite, ele para em vez de cobrar. O limite de 5 h e o semanal são compartilhados com qualquer outro uso do Claude.
 - A pasta de trabalho do builder tem um `.claude/settings.local.json` (fora do git) que desliga o `CLAUDE.md` global, os plugins pessoais, os conectores do claude.ai e as skills pessoais, e fixa respostas em inglês. Assim o builder só segue o próprio mandato, como a regra exige.
-- O `usage.json` registra o builder, porque o harness lê sessões do Claude Code; os agentes no OpenCode e no Antigravity vão à mão no FACTORY.md.
-- O Kauã vai usar o Codex (decidido em 18/12). O Michel só tem o Antigravity e roda o `optimizer` nele. Os cabeçalhos dos dois mandatos mudam quando cada um informar o modelo exato ([CODEX.md](CODEX.md)). Reservas e troca entre estágios: [MODELOS-E-COTAS.md](MODELOS-E-COTAS.md).
-- **Risco dos modelos grátis:** eles têm limite de uso, e não sabemos os números exatos [A CONFIRMAR]. Se o limite travar no meio da rodada oficial, aquela rodada se perde. O treino com os 4 agentes serve também para medir isso.
+- O `usage.json` registra os 4 agentes, porque o harness lê sessões do Claude Code.
+- Reservas e troca entre estágios: [MODELOS-E-COTAS.md](MODELOS-E-COTAS.md).
+- **Risco da cota:** os 4 agentes dividem o mesmo limite. O treino no `toy` e o estágio 1 servem para medir quanto cada estágio gasta.
 - Modelo local está descartado: o notebook do Ian não tem GPU dedicada, e o guia avisa que um modelo local disputa CPU com os testes.
 - O plano de 14/12, com modelos pagos do OpenRouter, foi cancelado. Ele continua no histórico do git.
 
@@ -94,6 +94,6 @@ O plano original previa os treinos a partir de 15/12; estamos cerca de 2 dias at
 | Dia | Meta |
 |---|---|
 | 18/12 | Feito: toy estágio 1 com lead e builder. Próximo: toy estágio 2 em diante com os 4 agentes, depois treino do Exposure estágio 1 |
-| 19/12 | Treino do Exposure; **rodada oficial** à noite (sala nova, repositório novo) |
-| 20/12 | Folga para uma segunda rodada oficial, se precisar; gitleaks e revisão antes de publicar; room.json, usage.json, FACTORY.md, PDF, vídeo |
+| 19/12 | Treino do `toy` estágio 2 com os 4; Exposure estágio 1 já nas condições da **rodada oficial** (sala nova, repositório novo) |
+| 20/12 | Exposure, estágios 2 a 4; gitleaks e revisão antes de publicar; room.json, usage.json, FACTORY.md, PDF, vídeo |
 | 21/12 até 12:00 | Envio (prazo final 14:00) |

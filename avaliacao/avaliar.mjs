@@ -403,7 +403,7 @@ const effort = (mand.match(/^Effort: (.+)$/m) || [, 'medium'])[1].trim();
 const c = cx
   ? spawn('cmd.exe', ['/d', '/s', '/c', `codex exec --json --skip-git-repo-check -s workspace-write -c sandbox_workspace_write.network_access=true -c project_doc_max_bytes=0 -c model_reasoning_effort=${effort} -m ${model} -`], { cwd: d, env })
   : cc
-  ? spawn(path.join(os.homedir(), '.local/bin/claude.exe'), ['-p', '--model', model, '--append-system-prompt-file', 'sys.md', '--output-format', 'stream-json', '--verbose', '--allowedTools', 'Bash,Edit,Write,Read,Glob,Grep'], { cwd: d, env })
+  ? spawn(path.join(os.homedir(), '.local/bin/claude.exe'), ['-p', '--model', model, '--effort', effort, '--append-system-prompt-file', 'sys.md', '--output-format', 'stream-json', '--verbose', '--allowedTools', 'Bash,Edit,Write,Read,Glob,Grep'], { cwd: d, env })
   : spawn('cmd.exe', ['/d', '/s', '/c', `opencode.cmd run --format json --variant ${effort} --model ${model}`], { cwd: d, env });
 c.stdin.end(cc ? msg : sys + '\n\n' + msg);
 const log = fs.createWriteStream(`${d}.eventos.txt`);

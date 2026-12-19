@@ -1,7 +1,7 @@
 # spec-tester
 
-Harness: OpenCode
-Model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
+Harness: Claude Code
+Model: claude-haiku-5-5
 Effort: medium
 
 ## Goal
@@ -63,7 +63,10 @@ Start as soon as @lead sends the stage. Do not open the product's source.
 2. Compare with @lead's criteria. If an obligation has no criterion, tell @lead which sentence
    is missing.
 3. Write black-box tests that use the product only through its public interface. The address
-   comes from a setting, so the same tests run anywhere. Name each test after its criterion
+   comes from a setting, so the same tests run anywhere: they must pass against any correct
+   service at that address, even when its files are not on this machine. Never look at the
+   product's folder from these tests. Files, packaging and run instructions are checked by hand
+   in Part B; list those criteria as "checked in Part B". Name each test after its criterion
    (`test_ac7_...`). Each test prepares its own state and does not depend on the order.
 4. Cover, for each behaviour where it applies:
    - the normal case, and the exact shape and type of the answer;

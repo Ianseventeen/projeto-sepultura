@@ -1,7 +1,7 @@
 # optimizer
 
-Harness: OpenCode
-Model: opencode/deepseek-v4.1-flash-free
+Harness: Claude Code
+Model: claude-haiku-5-5
 Effort: high
 
 ## Goal
