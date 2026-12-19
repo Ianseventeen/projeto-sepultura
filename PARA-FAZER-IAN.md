@@ -45,6 +45,7 @@
 - [x] Claude Code logado com o plano Pro, e o builder rodando nele com o Sonnet 5.5.
 - [x] Usage credits desligados (conferido em 18/12).
 - [x] 4 mandatos reescritos e testados com 10 cenários, todos aprovados ([resultados](avaliacao/README.md)).
+- [x] `spec-tester` e `optimizer` assumidos e testados no Claude Haiku; cinco falhas achadas e corrigidas nos mandatos (19/12).
 - [x] Pasta do builder isolada das suas configurações pessoais (testado em 18/12).
 - [x] Treino do `toy` estágio 1 com lead e builder: aprovado no teste oficial em 18/12.
 - [x] PR do Kauã (spec-tester, optimizer e Codex) revisado e mesclado.

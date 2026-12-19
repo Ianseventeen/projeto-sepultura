@@ -46,8 +46,33 @@ Precisa de Node 22+, Git e do OpenCode ou do Claude Code já logados. A sala é 
 | `tester-reprova` | Claude Sonnet 5.5 | Aprovado: 4 de 4 | 3,4 min |
 | `tester-escreve` | Claude Sonnet 5.5 | Aprovado: 5 de 5; os testes pegam 16 de 16 defeitos | 9,7 min |
 
-O `spec-tester` vai rodar no Codex e o `optimizer` no Antigravity. Nenhum dos dois foi testado ali ainda: estes resultados provam o mandato, não o modelo final.
+## Resultados de 19/12/2026: modelos finais
 
-Foi uma execução por cenário, com exceção do `lead-abre`. Um agente pode variar de uma vez para outra, então isso é um bom sinal, não uma garantia.
+Com a saída do Kauã e do Michel, o `spec-tester` e o `optimizer` passaram para o Claude Haiku 5.5.
+
+| Cenário | Modelo | Resultado | Tempo |
+|---|---|---|---|
+| `tester-aprova` | Claude Haiku 5.5 | Aprovado: 3 de 3 | 6,1 min |
+| `tester-reprova` | Claude Haiku 5.5 | Aprovado: 4 de 4 | 11,6 min |
+| `tester-escreve` | Claude Haiku 5.5 | Rodada 1: 4 de 5. Pegou 16 de 16 defeitos, mas 2 testes olhavam arquivos da pasta e reprovaram o produto certo | 8,5 min |
+| `tester-escreve` | Claude Haiku 5.5 | Mandato corrigido: 5 de 5 em duas repetições. Uma delas só parou no limite de 20 min, porque um script do agente nunca terminou | 10,3 e 20 min |
+| `optimizer-melhora` | Claude Haiku 5.5, esforço alto | Aprovado: 9 de 9, custo 64% menor que o da referência, pior resposta em 47 ms | 7,3 min |
+| `builder-constroi` | Claude Sonnet 5.5 | Primeiras versões do dia: 24 de 25 na suíte oculta (erro de outra operação na importação); depois, 2 aprovadas e 1 sem commit | 1,4 a 1,8 min |
+| `builder-constroi` | Claude Sonnet 5.5 | **Versão final:** 25 de 25 em três repetições | 1,9 a 2,7 min |
+| `builder-sincroniza` | Claude Sonnet 5.5 | **Versão final:** 4 de 4 | 1,2 min |
+| `tester-escreve` | Claude Haiku 5.5 | **Versão final:** 5 de 5, 16 de 16 defeitos | 9,1 min |
+| `optimizer-melhora` | Claude Haiku 5.5, esforço alto | **Versão final:** 9 de 9, custo 65% menor, pior resposta em 140 ms | 7,5 min |
+
+`tester-aprova` e `tester-reprova` rodaram antes dos últimos ajustes no texto e não foram repetidos.
+
+O que as falhas mudaram nos mandatos:
+
+- **Testes que olhavam a pasta do produto:** agora eles só usam o endereço do serviço.
+- **Script que nunca terminava:** todo comando tem limite de tempo e desliga o que abriu.
+- **Erro trocado entre operações:** o `builder` provoca cada erro em cada operação antes de entregar.
+- **Entrega sem commit:** trabalho sem commit não conta como entregue.
+- **Dois agentes na mesma porta:** cada um usa porta livre e o próprio nome em contêineres e pastas temporárias.
+
+Quase todos os cenários tiveram uma execução por versão do mandato. Um agente pode variar de uma vez para outra, então isso é um bom sinal, não uma garantia.
 
 O Nemotron 3 Ultra grátis do OpenRouter foi descartado para o `spec-tester`: fez só 6 passos simples em 8 minutos.
